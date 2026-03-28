@@ -1,5 +1,7 @@
 import typer
 
+from services.decision.policy import normalize_mode
+
 app = typer.Typer()
 
 
@@ -18,6 +20,11 @@ def status(
     latency_ms: int = typer.Option(0),
 ) -> None:
     typer.echo(format_status(queue_depth, latency_ms))
+
+
+@app.command()
+def mode(value: str = typer.Argument(...)) -> None:
+    typer.echo(f"mode={normalize_mode(value)}")
 
 
 if __name__ == "__main__":

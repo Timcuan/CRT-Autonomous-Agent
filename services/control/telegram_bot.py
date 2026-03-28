@@ -1,8 +1,5 @@
-ALLOWED_MODES = {"safe", "normal", "aggressive"}
+from services.decision.policy import normalize_mode
 
 
 def parse_mode(value: str) -> str:
-    v = value.strip().lower()
-    if v not in ALLOWED_MODES:
-        raise ValueError("invalid_mode")
-    return v
+    return normalize_mode(value)
