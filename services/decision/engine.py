@@ -30,3 +30,8 @@ def build_reject(event: SignalEvent, reason: str) -> DecisionPacket:
         reasoning_summary="Rejected by hard filter",
         model_trace={"stage": "hard_filter"},
     )
+
+
+def fuse_scores(crt: float, po3: float, volatility: float, news: float) -> float:
+    base = 0.4 * crt + 0.2 * po3 + 0.2 * volatility + 0.2 * (100 - news)
+    return max(0.0, min(100.0, base))
