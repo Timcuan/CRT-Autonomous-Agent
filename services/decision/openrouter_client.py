@@ -32,6 +32,6 @@ def call_json(task: str, messages: list[dict[str, str]], schema: dict[str, Any])
                 res = client.post(OPENROUTER_URL, json=body, headers=headers)
                 res.raise_for_status()
                 return {"model": model, "raw": res.json()}
-        except Exception:
+        except httpx.HTTPError:
             continue
     raise RuntimeError("all_models_failed")
