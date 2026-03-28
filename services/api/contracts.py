@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Candle(BaseModel):
@@ -29,6 +29,8 @@ class SignalEvent(BaseModel):
 
 
 class DecisionPacket(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
     decision_id: str
     event_id: str
     direction_bias: str
