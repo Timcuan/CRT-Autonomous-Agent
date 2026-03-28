@@ -3,12 +3,20 @@ import typer
 app = typer.Typer()
 
 
+@app.callback()
+def main() -> None:
+    pass
+
+
 def format_status(queue_depth: int, latency_ms: int) -> str:
     return f"status queue={queue_depth} latency_ms={latency_ms}"
 
 
 @app.command()
-def status(queue_depth: int = 0, latency_ms: int = 0) -> None:
+def status(
+    queue_depth: int = typer.Option(0),
+    latency_ms: int = typer.Option(0),
+) -> None:
     typer.echo(format_status(queue_depth, latency_ms))
 
 
