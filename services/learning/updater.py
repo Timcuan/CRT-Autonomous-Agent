@@ -13,8 +13,6 @@ def bump_policy(current: PolicySnapshot, delta: float) -> PolicySnapshot:
     if len(parts) != 2:
         raise ValueError("invalid_version_format")
     major, minor = parts
-    try:
-        int(minor)
-    except ValueError as exc:
-        raise ValueError("invalid_version_format") from exc
+    if not major.isdigit() or not minor.isdigit():
+        raise ValueError("invalid_version_format")
     return PolicySnapshot(version=f"{major}.{int(minor)+1}", confidence_threshold=new_value)

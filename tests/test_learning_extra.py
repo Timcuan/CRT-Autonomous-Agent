@@ -39,3 +39,11 @@ def test_bump_policy_rejects_invalid_version_format():
 
     with pytest.raises(ValueError, match="invalid_version_format"):
         bump_policy(current, delta=1.0)
+
+
+@pytest.mark.parametrize("version", ["a.1", "1.-1"])
+def test_bump_policy_rejects_non_numeric_version_parts(version):
+    current = PolicySnapshot(version=version, confidence_threshold=50.0)
+
+    with pytest.raises(ValueError, match="invalid_version_format"):
+        bump_policy(current, delta=1.0)
