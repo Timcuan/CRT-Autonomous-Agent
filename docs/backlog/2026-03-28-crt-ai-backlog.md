@@ -11,6 +11,10 @@ Derived from: `docs/architecture/2026-03-28-crt-ai-integration-tdr.md`
 
 ## P0 - MVP Core
 
+Rule MVP:
+- AI dipakai sebagai **filter/context scorer**, bukan autonomous executor.
+- Decision final tetap lewat deterministic policy gate.
+
 ### BL-001 Feature Builder (Signal -> Feature Snapshot)
 Status: TODO
 Priority: P0
@@ -68,6 +72,20 @@ Acceptance Criteria:
 - Alert status degrade muncul di control plane
 - Integration test untuk 100% model failure
 
+### BL-004A Filter-First Action Contract
+Status: TODO
+Priority: P0
+Owner: Decision Engine
+
+Deliverables:
+- Enforce action set terbatas: `ALLOW|BLOCK|REDUCE_SIZE|EXIT_EARLY`
+- Mapping action -> deterministic policy response
+
+Acceptance Criteria:
+- Tidak ada action di luar enum yang lolos ke risk engine
+- `ALLOW` tanpa score valid tetap ditolak
+- Test coverage untuk semua action
+
 ## P1 - Reliability & Observability
 
 ### BL-005 Decision Trace Logging
@@ -122,6 +140,22 @@ Acceptance Criteria:
 
 ## P2 - Optimization
 
+### BL-000 Rollout Gate (Sequence Enforcement)
+Status: TODO
+Priority: P2
+Owner: Architecture/Policy
+
+Deliverables:
+- Checklist gate berurutan:
+  1) deterministic baseline stable
+  2) feature logging complete
+  3) classifier/regime layer validated
+  4) LLM context layer enabled
+
+Acceptance Criteria:
+- LLM context layer tidak boleh aktif sebelum gate 1-3 pass
+- Setiap gate punya bukti test/metric
+
 ### BL-009 Adaptive Threshold Tuning
 Status: TODO
 Priority: P2
@@ -150,7 +184,7 @@ Acceptance Criteria:
 ## Sprint Suggestion
 
 ### Sprint 1 (P0)
-- BL-001, BL-002, BL-003, BL-004
+- BL-001, BL-002, BL-003, BL-004, BL-004A
 
 Definition of Done Sprint 1:
 - Decision pipeline bisa jalan end-to-end walau AI gagal total

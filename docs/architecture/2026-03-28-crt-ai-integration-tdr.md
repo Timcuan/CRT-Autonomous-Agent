@@ -29,6 +29,11 @@ Model operasional yang dipilih:
    - explanation/reason codes
 3. Final keputusan risk tetap ditentukan policy engine berbasis aturan.
 
+Mode adopsi untuk MVP:
+- Mode utama: **AI sebagai filter** (ALLOW/BLOCK/REDUCE_SIZE/EXIT_EARLY).
+- Mode lanjutan: AI sebagai sizing engine setelah metrik stabil.
+- Mode autonomous penuh: **ditolak** untuk scope saat ini.
+
 ## Rationale
 Alasan memilih decision-support:
 - Lebih aman untuk live trading dibanding autonomous execution.
@@ -110,3 +115,12 @@ Contoh fitur minimum:
 - Jaminan profit.
 - Fully autonomous order execution oleh LLM.
 - Tick-level HFT style AI control.
+
+## Rollout Sequence (Wajib)
+Implementasi dilakukan berurutan:
+1. Baseline deterministic CRT (tanpa AI sebagai penentu arah utama)
+2. Feature logging terstruktur
+3. Regime/classifier scoring (non-LLM jika cocok)
+4. LLM untuk context reasoning, explanation, dan policy suggestion
+
+Urutan ini dipilih untuk menjaga auditability, latency, dan safety saat live.
