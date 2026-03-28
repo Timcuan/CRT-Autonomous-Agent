@@ -1,6 +1,10 @@
+import pytest
 from fastapi.testclient import TestClient
 
-from services.api.main import app
+import services.api.main as main_module
+from services.storage.db import insert_signal as insert_signal_db
+
+app = main_module.app
 
 
 def _valid_signal_payload(event_id: str = "evt-1") -> dict:
@@ -19,14 +23,24 @@ def _valid_signal_payload(event_id: str = "evt-1") -> dict:
     }
 
 
-def test_signal_event_accepted():
+@pytest.fixture
+def isolated_signal_store(tmp_path, monkeypatch):
+    db_path = str(tmp_path / "crt_test.db")
+
+    def _insert(_path: str, event_id: str, payload_json: str) -> bool:
+        return insert_signal_db(db_path, event_id, payload_json)
+
+    monkeypatch.setattr(main_module, "insert_signal", _insert)
+
+
+def test_signal_event_accepted(isolated_signal_store):
     client = TestClient(app)
     res = client.post("/v1/signals", json=_valid_signal_payload())
     assert res.status_code == 200
     assert res.json() == {"accepted": True, "event_id": "evt-1"}
 
 
-def test_signal_event_duplicate_rejected():
+def test_signal_event_duplicate_rejected(isolated_signal_store):
     client = TestClient(app)
     payload = _valid_signal_payload("evt-dup")
 
