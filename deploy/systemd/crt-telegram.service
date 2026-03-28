@@ -1,0 +1,12 @@
+[Unit]
+Description=CRT Telegram Bot
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/crt
+ExecStart=/opt/crt/.venv/bin/python -m services.control.telegram_bot
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

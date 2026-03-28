@@ -1,0 +1,12 @@
+[Unit]
+Description=CRT Decision Worker
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/crt
+ExecStart=/opt/crt/.venv/bin/python -m services.decision.engine
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
